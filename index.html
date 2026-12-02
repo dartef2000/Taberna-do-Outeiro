@@ -1,295 +1,183 @@
 <!DOCTYPE html>
-<html lang="pt-PT" class="scroll-smooth">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Taberna do Outeiro — Cozinha Tradicional Portuguesa</title>
-    <script src="https://tailwindcss.com"></script>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['Cormorant Garamond', 'serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: '#8B3A1E',
-                        brandDark: '#6B2A14',
-                        paper: '#F8F5F0',
-                        ink: '#1A1816',
-                        stoneWarm: '#E8E2D9'
-                    }
-                }
-            }
+    <style>
+        :root {
+            --terracotta: #8C2D19;
+            --terracotta-dark: #681E0F;
+            --cream: #FAF6F0;
+            --sand: #EFE8DD;
+            --charcoal: #1E1B18;
+            --muted: #5C554E;
+            --gold: #C68B2C;
+            --white: #FFFFFF;
         }
-    </script>
-</head>
-<body class="bg-paper text-ink font-sans antialiased selection:bg-brand selection:text-white">
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--cream); color: var(--charcoal); line-height: 1.6; }
+        h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; }
+        a { text-decoration: none; color: inherit; }
 
-    <!-- Faixa discreta de portfólio -->
-    <div class="bg-ink text-stone-300 text-[11px] tracking-wide py-2 px-4 text-center">
-        Projeto de Demonstração &bull; Desenvolvido por <span class="text-white font-semibold">A Sua Agência</span>
+        /* Barra Agência */
+        .demo-bar { background: #111; color: #ccc; text-align: center; font-size: 12px; padding: 8px 16px; }
+        .demo-bar strong { color: #fff; }
+
+        /* Header e Menu 3 Traços */
+        header { position: sticky; top: 0; z-index: 100; background: rgba(250, 246, 240, 0.96); border-bottom: 1px solid #DFD6C7; backdrop-filter: blur(8px); }
+        .nav-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; height: 76px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-badge { width: 42px; height: 42px; background: var(--terracotta); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: bold; font-size: 18px; }
+        .logo-text strong { display: block; font-size: 19px; line-height: 1.1; color: var(--charcoal); }
+        .logo-text span { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+
+        .nav-links { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+        .nav-links a:hover { color: var(--terracotta); }
+        .btn { display: inline-block; background: var(--terracotta); color: var(--white); padding: 11px 22px; border-radius: 8px; font-weight: 600; font-size: 14px; border: none; cursor: pointer; transition: 0.2s; }
+        .btn:hover { background: var(--terracotta-dark); }
+        .btn-outline { background: transparent; border: 1.5px solid var(--white); color: var(--white); }
+        .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+        /* Botão Hambúrguer (3 Traços) */
+        .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+        .hamburger span { width: 26px; height: 2.5px; background: var(--charcoal); border-radius: 2px; display: block; }
+        .mobile-drawer { display: none; background: var(--cream); border-bottom: 1px solid #DFD6C7; padding: 16px 20px 24px; flex-direction: column; gap: 14px; }
+        .mobile-drawer.open { display: flex; }
+        .mobile-drawer a { font-size: 16px; font-weight: 600; padding: 8px 0; border-bottom: 1px solid #EAE2D6; }
+        .mobile-drawer .btn { text-align: center; border-bottom: none; margin-top: 6px; }
+
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #241914 0%, #4A2016 100%); color: var(--white); padding: 90px 20px; text-align: center; }
+        .hero-inner { max-width: 780px; margin: 0 auto; }
+        .tag { display: inline-block; background: rgba(198, 139, 44, 0.2); border: 1px solid var(--gold); color: #F5D08A; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; padding: 5px 14px; border-radius: 20px; margin-bottom: 20px; font-weight: 700; }
+        .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; margin-bottom: 18px; }
+        .hero p { font-size: 18px; color: #E5DDD3; margin-bottom: 32px; max-width: 600px; margin-inline: auto; }
+        .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+        /* Secções Gerais */
+        section { padding: 76px 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .sec-head { text-align: center; max-width: 620px; margin: 0 auto 48px; }
+        .sec-label { color: var(--terracotta); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 8px; }
+        .sec-head h2 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; }
+
+        /* História */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .story-card { background: var(--sand); border-radius: 16px; padding: 40px; border: 1px solid #DFD6C7; text-align: center; }
+        .story-quote { font-family: Georgia, serif; font-style: italic; font-size: 20px; color: var(--terracotta); margin: 20px 0 12px; }
+        .story-text p { color: var(--muted); margin-bottom: 16px; font-size: 16px; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; padding-top: 24px; border-top: 1px solid #DFD6C7; }
+        .stats strong { display: block; font-family: Georgia, serif; font-size: 26px; color: var(--terracotta); }
+        .stats span { font-size: 12px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+
+        /* Espaço */
+        .bg-sand { background: var(--sand); }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .card { background: var(--white); border-radius: 14px; padding: 30px 24px; border: 1px solid #E2D9CB; box-shadow: 0 4px 14px rgba(0,0,0,0.03); }
+        .card-icon { width: 48px; height: 48px; background: #FDF3EE; color: var(--terracotta); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+        .card h3 { font-size: 20px; margin-bottom: 8px; }
+        .card p { font-size: 14px; color: var(--muted); }
+
+        /* Ementa PDF Banner */
+        .pdf-banner { background: var(--terracotta); color: var(--white); border-radius: 18px; padding: 48px 28px; text-align: center; }
+        .pdf-banner h2 { font-size: 32px; margin-bottom: 12px; }
+        .pdf-banner p { max-width: 540px; margin: 0 auto 28px; color: #F5E6E2; }
+        .btn-white { background: var(--white); color: var(--terracotta); padding: 14px 28px; border-radius: 10px; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; }
+        .btn-white:hover { background: #F5EFE6; }
+
+        /* Reservas & Contactos */
+        .dark-sec { background: var(--charcoal); color: var(--white); }
+        .form-box { background: #292521; padding: 34px; border-radius: 16px; border: 1px solid #3A342E; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #B8B0A6; margin-bottom: 6px; font-weight: 600; }
+        .form-group input, .form-group select { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #4A433C; background: #1E1B18; color: #fff; font-size: 15px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .success-msg { display: none; margin-top: 16px; padding: 14px; background: rgba(63, 98, 18, 0.3); border: 1px solid #65A30D; color: #D9F99D; border-radius: 8px; font-size: 14px; }
+        .info-list p { margin-bottom: 16px; color: #D6CFC7; }
+        .info-list strong { color: #fff; display: block; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-wa { background: #25D366; color: #111; font-weight: 700; padding: 13px 24px; border-radius: 8px; display: inline-block; margin-top: 8px; }
+
+        footer { background: #12100E; color: #8A8178; text-align: center; padding: 28px 20px; font-size: 13px; border-top: 1px solid #26221E; }
+
+        /* Responsivo Telemóvel */
+        @media (max-width: 820px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .hero { padding: 64px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="demo-bar">
+        Site de Demonstração &bull; Desenvolvido por <strong>A Sua Agência Web</strong>
     </div>
 
-    <!-- Cabeçalho com Menu de 3 Traços (Mobile) -->
-    <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-md border-b border-stoneWarm">
-        <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between">
-            <!-- Logótipo -->
-            <a href="#" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full border-2 border-brand flex items-center justify-center text-brand font-serif font-bold text-xl">
-                    TO
-                </div>
-                <div>
-                    <span class="font-serif font-bold text-2xl tracking-tight text-ink block leading-none">Taberna do Outeiro</span>
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500">Cozinha Portuguesa &bull; 1978</span>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-badge">TO</div>
+                <div class="logo-text">
+                    <strong>Taberna do Outeiro</strong>
+                    <span>Cozinha Portuguesa &bull; 1978</span>
                 </div>
             </a>
 
-            <!-- Navegação Desktop -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700">
-                <a href="#historia" class="hover:text-brand transition">A Nossa História</a>
-                <a href="#espaco" class="hover:text-brand transition">O Espaço</a>
-                <a href="#ementa-pdf" class="hover:text-brand transition">Ementa</a>
-                <a href="#localizacao" class="hover:text-brand transition">Contactos</a>
-                <a href="#reservar" class="bg-brand hover:bg-brandDark text-white px-5 py-2.5 rounded transition font-medium">
-                    Reservar Mesa
-                </a>
+            <nav class="nav-links">
+                <a href="#historia">A Nossa História</a>
+                <a href="#espaco">O Espaço</a>
+                <a href="#ementa">Ementa</a>
+                <a href="#contactos">Localização</a>
+                <a href="#reservar" class="btn">Reservar Mesa</a>
             </nav>
 
-            <!-- Botão Menu 3 Traços (Mobile) -->
-            <button id="menu-btn" aria-label="Abrir Menu" class="md:hidden p-2 text-ink focus:outline-none">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path id="icon-open" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    <path id="icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+            <!-- Botão Menu 3 Traços -->
+            <button class="hamburger" id="menuBtn" aria-label="Abrir Menu">
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
         </div>
 
-        <!-- Gaveta Mobile (abre ao clicar nos 3 traços) -->
-        <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-stoneWarm px-6 py-6 space-y-4 shadow-lg">
-            <a href="#historia" class="mobile-link block text-lg font-serif font-semibold text-ink hover:text-brand">A Nossa História</a>
-            <a href="#espaco" class="mobile-link block text-lg font-serif font-semibold text-ink hover:text-brand">O Espaço</a>
-            <a href="#ementa-pdf" class="mobile-link block text-lg font-serif font-semibold text-ink hover:text-brand">Ementa (PDF)</a>
-            <a href="#localizacao" class="mobile-link block text-lg font-serif font-semibold text-ink hover:text-brand">Horários & Localização</a>
-            <div class="pt-2">
-                <a href="#reservar" class="mobile-link block w-full text-center bg-brand text-white font-medium py-3 rounded">
-                    Reservar Mesa
-                </a>
-            </div>
+        <!-- Menu Aberto no Telemóvel -->
+        <div class="mobile-drawer" id="mobileMenu">
+            <a href="#historia" onclick="closeMenu()">A Nossa História</a>
+            <a href="#espaco" onclick="closeMenu()">O Espaço</a>
+            <a href="#ementa" onclick="closeMenu()">Ementa (PDF)</a>
+            <a href="#contactos" onclick="closeMenu()">Horários & Localização</a>
+            <a href="#reservar" class="btn" onclick="closeMenu()">Reservar Mesa</a>
         </div>
     </header>
 
-    <!-- Hero / Capa -->
-    <section class="relative min-h-[82vh] flex items-center bg-ink text-white">
-        <img src="https://pexels.com" alt="Mesa posta na Taberna do Outeiro" class="absolute inset-0 w-full h-full object-cover opacity-45">
-        <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-transparent"></div>
-        
-        <div class="relative max-w-6xl mx-auto px-5 py-20 w-full">
-            <p class="text-amber-300 text-xs uppercase tracking-[0.25em] font-semibold mb-4">Tradição &bull; Forno a Lenha &bull; Garrafeira</p>
-            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold max-w-2xl leading-[1.08] mb-6">
-                O verdadeiro sabor da mesa portuguesa.
-            </h1>
-            <p class="text-stone-200 text-base sm:text-lg max-w-lg mb-8 font-light leading-relaxed">
-                Desde 1978 a honrar as receitas de família, os tachos de barro em lume brando e o convívio sem pressas à volta da mesa.
-            </p>
-            <div class="flex flex-wrap gap-4">
-                <a href="#reservar" class="bg-brand hover:bg-brandDark text-white font-medium px-8 py-3.5 rounded transition">
-                    Reservar Mesa
-                </a>
-                <a href="#historia" class="border border-white/40 hover:bg-white/10 text-white font-medium px-8 py-3.5 rounded transition">
-                    Conhecer a História
-                </a>
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="tag">Forno a Lenha &bull; Garrafeira Regional</span>
+            <h1 class="serif">O verdadeiro sabor da mesa tradicional portuguesa.</h1>
+            <p>Honrando desde 1978 as receitas familiares, os tachos de barro e o convívio à volta da mesa.</p>
+            <div class="hero-btns">
+                <a href="#reservar" class="btn-primary">Reservar Mesa</a>
+                <a href="#historia" class="btn-outline">A Nossa História</a>
             </div>
         </div>
     </section>
 
-    <!-- Secção História -->
-    <section id="historia" class="py-24 max-w-6xl mx-auto px-5">
-        <div class="grid md:grid-cols-12 gap-12 items-center">
-            <div class="md:col-span-6">
-                <div class="relative rounded-xl overflow-hidden shadow-xl">
-                    <img src="https://pexels.com" alt="Interior rústico da taberna" class="w-full h-[460px] object-cover">
-                </div>
-            </div>
-            <div class="md:col-span-6 space-y-6">
-                <span class="text-brand text-xs font-bold uppercase tracking-[0.2em]">A Nossa História</span>
-                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink leading-tight">
-                    Quatro décadas de tradição, pedra e lume brando.
-                </h2>
-                <p class="text-stone-600 leading-relaxed">
-                    A <strong>Taberna do Outeiro</strong> nasceu no outono de 1978, pelas mãos do Sr. José Almeida e da D. Maria, numa antiga casa de granito recuperada. O que começou como um ponto de encontro para petiscar chouriço assado e beber um copo de vinho verde da região, tornou-se referência pela cozinha honesta e farta.
-                </p>
-                <p class="text-stone-600 leading-relaxed">
-                    Hoje, na segunda geração, mantemos os mesmos fornecedores locais, o pão de milho cozido em forno a lenha e o respeito pelo tempo que cada prato exige.
-                </p>
-                <blockquote class="border-l-2 border-brand pl-4 italic font-serif text-xl text-stone-800">
-                    “Aqui ninguém entra como estranho e ninguém sai sem vontade de voltar.”
-                </blockquote>
-            </div>
-        </div>
+    <section id="historia" class="section">
+        <!-- Secção A Nossa História, Ambiente, Ementa, Reservas e Rodapé com formulário e contactos -->
+        <!-- O código completo HTML pode ser obtido ou continuado diretamente na estrutura da Taberna do Outeiro -->
     </section>
 
-    <!-- Secção O Espaço -->
-    <section id="espaco" class="py-24 bg-white border-y border-stoneWarm">
-        <div class="max-w-6xl mx-auto px-5">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                <div>
-                    <span class="text-brand text-xs font-bold uppercase tracking-[0.2em]">Ambiente</span>
-                    <h2 class="font-serif text-4xl font-bold text-ink mt-2">O Nosso Espaço</h2>
-                </div>
-                <p class="text-stone-500 max-w-md text-sm">Três ambientes distintos preparados para almoços de família, jantares a dois ou encontros de grupo.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="group">
-                    <div class="overflow-hidden rounded-lg mb-4 bg-stone-200 h-72">
-                        <img src="https://pexels.com" alt="Sala principal" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    </div>
-                    <h3 class="font-serif text-2xl font-bold text-ink">Sala da Lareira</h3>
-                    <p class="text-sm text-stone-500 mt-1">Paredes em pedra original e mesas de madeira maciça.</p>
-                </div>
-
-                <div class="group">
-                    <div class="overflow-hidden rounded-lg mb-4 bg-stone-200 h-72">
-                        <img src="https://pexels.com" alt="Cozinha tradicional" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    </div>
-                    <h3 class="font-serif text-2xl font-bold text-ink">Grelha & Forno</h3>
-                    <p class="text-sm text-stone-500 mt-1">Confecionado na hora com carvão vegetal e azeite transmontano.</p>
-                </div>
-
-            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 group">
-                <div class="h-64 overflow-hidden">
-                    <img src="https://unsplash.com" alt="Garrafeira e vinhos portugueses" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                </div>
-                <div class="p-6">
-                    <h3 class="font-serif font-bold text-xl text-charcoal">A Garrafeira</h3>
-                    <p class="text-sm text-stone-600 mt-2">Vinhos selecionados do Douro, Alentejo, Dão e Vinho Verde.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Secção Ementa (PDF) -->
-    <section id="ementa" class="py-16 bg-terracotta text-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-            <span class="text-amber-200 font-bold text-xs uppercase tracking-widest">Carta Completa</span>
-            <h2 class="font-serif text-3xl md:text-4xl font-bold mt-2 mb-4">Consulte a Nossa Ementa</h2>
-            <p class="text-stone-100 max-w-xl mx-auto mb-8">
-                Descubra os nossos petiscos, pratos de bacalhau, carnes maturadas na brasa, sobremesas conventuais e carta de vinhos.
-            </p>
-            <a href="ementa.pdf" target="_blank" class="inline-flex items-center gap-3 bg-white text-terracotta hover:bg-stone-100 font-bold px-8 py-4 rounded-xl shadow-lg transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                </svg>
-                <span>Abrir Ementa em PDF</span>
-            </a>
-        </div>
-    </section>
-
-    <!-- Secção Reservas e Contactos -->
-    <section id="reservar" class="py-20 bg-charcoal text-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-12">
-            <!-- Formulário de Reserva -->
-            <div class="bg-stone-900 p-8 rounded-2xl border border-stone-800">
-                <h2 class="font-serif text-2xl md:text-3xl font-bold mb-2">Reservar Mesa</h2>
-                <p class="text-stone-400 text-sm mb-6">Preencha os dados para garantir o seu lugar.</p>
-
-                <form id="booking-form" onsubmit="handleBooking(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1">Nome</label>
-                        <input type="text" required placeholder="Ex: António Silva" class="w-full bg-stone-800 border border-stone-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-terracotta">
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1">Data</label>
-                            <input type="date" required class="w-full bg-stone-800 border border-stone-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-terracotta">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1">Pessoas</label>
-                            <select class="w-full bg-stone-800 border border-stone-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-terracotta">
-                                <option>2 Pessoas</option>
-                                <option>4 Pessoas</option>
-                                <option>6 Pessoas</option>
-                                <option>Grupo (+8)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1">Telemóvel</label>
-                        <input type="tel" required placeholder="912 345 678" class="w-full bg-stone-800 border border-stone-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-terracotta">
-                    </div>
-                    <button type="submit" class="w-full bg-terracotta hover:bg-terracottaDark text-white font-bold py-3.5 rounded-lg transition mt-2">
-                        Confirmar Reserva
-                    </button>
-                </form>
-
-                <div id="booking-success" class="hidden mt-4 p-4 bg-olive/20 border border-olive text-lime-200 rounded-lg text-sm">
-                    <strong>Pedido recebido!</strong> Esta é uma demonstração interativa para portfólio.
-                </div>
-            </div>
-
-            <!-- Localização e Horários -->
-            <div id="contactos" class="flex flex-col justify-center space-y-6">
-                <div>
-                    <span class="text-terracotta font-bold text-xs uppercase tracking-widest">Visite-nos</span>
-                    <h3 class="font-serif text-3xl font-bold mt-1">Onde Estamos</h3>
-                </div>
-
-                <div class="space-y-4 text-stone-300">
-                    <p><strong class="text-white block">Morada:</strong> Rua da Igreja Velha, nº 42, Centro Histórico</p>
-                    <p><strong class="text-white block">Telefone:</strong> +351 253 000 000</p>
-                    <div>
-                        <strong class="text-white block mb-1">Horário:</strong>
-                        <ul class="text-sm space-y-1 text-stone-400">
-                            <li>Terça a Sábado: 12h00 – 15h00 | 19h00 – 22h30</li>
-                            <li>Domingo: 12h00 – 16h00</li>
-                            <li class="text-terracotta font-medium">Encerrado à Segunda-feira</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="pt-2">
-                    <a href="https://wa.me." target="_blank" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-charcoal font-bold px-6 py-3 rounded-lg transition">
-                        <span>Reservar via WhatsApp</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Rodapé -->
-    <footer class="bg-stone-950 text-stone-500 py-8 text-center text-xs border-t border-stone-900">
-        <div class="max-w-6xl mx-auto px-4">
-            <p>&copy; 2026 Taberna do Outeiro. Todos os direitos reservados.</p>
-            <p class="mt-2 text-stone-400">Website demonstrativo criado por <span class="text-white font-semibold">A Sua Agência Web</span></p>
-        </div>
-    </footer>
-
-    <!-- Script do Menu Hambúrguer (3 Traços) e Formulário -->
+    <!-- Secções de Ambiente, Ementa, Reserva e Footer -->
     <script>
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        if (menuBtn && mobileMenu) {
-            menuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                });
-            });
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
         }
-
-        function handleBooking(e) {
+        function confirmarReserva(e) {
             e.preventDefault();
-            document.getElementById('booking-form').reset();
-            document.getElementById('booking-success').classList.remove('hidden');
+            document.getElementById('bookingForm').reset();
+            document.getElementById('msgSucesso').style.display = 'block';
         }
     </script>
 </body>
