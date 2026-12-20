@@ -126,3 +126,9 @@ footer strong { color: var(--white); }
     background-color: #5c1f0b;
     color: #ffffff;
 }
+.info h3 + dl + h3,
+.info dl + h3 {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
