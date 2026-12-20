@@ -34,24 +34,22 @@
 
             var dataRaw = document.getElementById('data').value;
             var hora = document.getElementById('hora').value;
-            var pessoasRaw = document.getElementById('pessoas').value;
+            var numeroPessoas = document.getElementById('pessoas').value.trim();
 
             // Formatar a data de AAAA-MM-DD para DD/MM/AAAA
             var partes = dataRaw.split('-');
             var dataFormatada = partes.length === 3 ? partes[2] + '/' + partes[1] + '/' + partes[0] : dataRaw;
 
-            // Extrair o número e ajustar singular/plural ("1 pessoa" vs "2 pessoas")
-            var numeroPessoas = pessoasRaw.replace(' pessoas', '').replace(' pessoa', '').replace('Grupo (', '').replace(')', '');
+            // Ajustar singular/plural ("1 pessoa" vs "2 pessoas")
             var labelPessoas = numeroPessoas === '1' ? '1 pessoa' : numeroPessoas + ' pessoas';
 
             var texto = 'Olá! Gostaria de fazer uma reserva para o dia ' + dataFormatada +
                         ', às ' + hora + ', para ' + labelPessoas + '. Obrigado(a)!';
 
             var numeroWhatsApp = '351900000000'; // <-- COLOCA AQUI O TEU NÚMERO REAL (só dígitos)
-            var url = 'https://wa.me/' + numeroWhatsApp + '?text=' + encodeURIComponent(texto);
+            var url = 'https://wa.me' + numeroWhatsApp + '?text=' + encodeURIComponent(texto);
 
             window.location.href = url;
-
         });
     }
 
