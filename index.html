@@ -154,27 +154,12 @@
                                     <option value="21:00">21:00</option>
                                 </select>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="field">
                                 <label for="pessoas">Pessoas</label>
-                                <select id="pessoas" name="pessoas">
-                                    <option>1 pessoa</option>
-                                    <option>2 pessoas</option>
-                                    <option>3 pessoas</option>
-                                    <option>4 pessoas</option>
-                                    <option>5 pessoas</option>
-                                    <option>6 pessoas</option>
-                                    <option>7 pessoas</option>
-                                    <option>8 ou mais pessoas</option>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label for="telemovel">Telemóvel</label>
-                                <input id="telemovel" name="telemovel" type="tel" required maxlength="20" pattern="[0-9 +]{9,20}" inputmode="tel" autocomplete="tel" placeholder="">
+                                <input id="pessoas" name="pessoas" type="number" min="1" max="50" value="2" required inputmode="numeric">
                             </div>
                         </div>
-                        <button type="submit" class="btn">Reservar</button>
+                        <button type="submit" class="btn btn-wa">Reservar por WhatsApp</button>
                     </form>
                     <noscript>
                         <p class="noscript-note">Para reservar, ligue para +351 253 000 000 ou para +351 910 000 000</p>
