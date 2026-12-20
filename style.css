@@ -137,3 +137,14 @@ footer strong { color: var(--white); }
     padding-top: 24px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
+.btn-wa {
+    background-color: #1f7a3f;
+    border-color: #1f7a3f;
+    color: #ffffff;
+}
+
+.btn-wa:hover {
+    background-color: #175e30;
+    border-color: #175e30;
+    color: #ffffff;
+}
