@@ -1,0 +1,36 @@
+(function () {
+    'use strict';
+
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('mobileMenu');
+
+    function setMenu(open) {
+        menu.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    }
+
+    btn.addEventListener('click', function () {
+        setMenu(!menu.classList.contains('open'));
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+    });
+
+    // Não permitir datas passadas (data local, não UTC)
+    var dateInput = document.getElementById('data');
+    if (dateInput) {
+        var d = new Date();
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        dateInput.min = d.getFullYear() + '-' + mm + '-' + dd;
+    }
+
+    // Formulário de demonstração: nada é enviado nem guardado.
+    var form = document.getElementById('bookingForm');
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        form.reset();
+        document.getElementById('msgSucesso').classList.add('show');
+    });
+})();
