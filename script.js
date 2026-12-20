@@ -32,6 +32,7 @@
         form.addEventListener('submit', function (e) {
             e.preventDefault();
 
+            var nome = document.getElementById('nome').value.trim();
             var dataRaw = document.getElementById('data').value;
             var hora = document.getElementById('hora').value;
             var numeroPessoas = document.getElementById('pessoas').value.trim();
@@ -43,11 +44,12 @@
             // Ajustar singular/plural ("1 pessoa" vs "2 pessoas")
             var labelPessoas = numeroPessoas === '1' ? '1 pessoa' : numeroPessoas + ' pessoas';
 
-            var texto = 'Olá! Gostaria de fazer uma reserva para o dia ' + dataFormatada +
-                        ', às ' + hora + ', para ' + labelPessoas + '. Obrigado(a)!';
+            var texto = 'Olá! Gostaria de fazer uma reserva em nome de ' + nome +
+                        ' para o dia ' + dataFormatada + ', às ' + hora +
+                        ', para ' + labelPessoas + '. Obrigado(a)!';
 
             var numeroWhatsApp = '351900000000'; // <-- COLOCA AQUI O TEU NÚMERO REAL (só dígitos)
-            var url = 'https://wa.me' + numeroWhatsApp + '?text=' + encodeURIComponent(texto);
+            var url = 'https://wa.me/' + numeroWhatsApp + '?text=' + encodeURIComponent(texto);
 
             window.location.href = url;
         });
