@@ -130,3 +130,30 @@ footer strong { color: var(--white); }
 @media (max-width: 560px) {
     .row { grid-template-columns: 1fr; }
 }
+.footer-legal {
+    margin: 10px 0;
+    font-size: 0.85rem;
+}
+
+.footer-legal a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer-legal a:hover {
+    opacity: 0.8;
+}
+
+.privacy-note {
+    max-width: 640px;
+    margin: 8px auto 12px;
+    font-size: 0.8rem;
+    opacity: 0.85;
+    line-height: 1.45;
+}
+
+.agency-credit {
+    margin-top: 10px;
+    font-size: 0.85rem;
+}
