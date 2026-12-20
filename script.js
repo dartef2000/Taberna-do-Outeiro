@@ -55,6 +55,16 @@
         });
     }
 
+    // Mostrar/ocultar nota de privacidade no rodapé
+    var btnPrivacidade = document.getElementById('btnPrivacidade');
+    var notaPrivacidade = document.getElementById('notaPrivacidade');
+    if (btnPrivacidade && notaPrivacidade) {
+        btnPrivacidade.addEventListener('click', function (e) {
+            e.preventDefault();
+            notaPrivacidade.hidden = !notaPrivacidade.hidden;
+        });
+    }
+
     // Fallback anti-clickjacking
     if (window.top !== window.self) {
         document.documentElement.innerHTML = '';
