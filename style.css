@@ -1,0 +1,132 @@
+:root {
+    --wine: #6A1B2A;
+    --wine-dark: #4A1019;
+    --stone: #E3E1DC;
+    --stone-deep: #CFCCC5;
+    --line: #B8B4AB;
+    --granite: #24221F;
+    --granite-soft: #34312D;
+    --wood: #5B3F29;
+    --muted: #46423C;
+    --white: #FFFFFF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-family: Candara, "Gill Sans", "Gill Sans MT", Optima, "Segoe UI", sans-serif; }
+body { background: var(--stone); color: var(--granite); line-height: 1.65; font-size: 17px; }
+h1, h2, h3 { font-family: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif; font-weight: 700; line-height: 1.2; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+section { padding: 88px 0; }
+section h2 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 20px; }
+section[id], h3[id] { scroll-margin-top: 90px; }
+
+.btn { display: inline-block; background: var(--wine); color: var(--white); padding: 13px 26px; border-radius: 2px; font-weight: 700; font-size: 16px; border: 1.5px solid var(--wine); cursor: pointer; font-family: inherit; }
+.btn:hover { background: var(--wine-dark); border-color: var(--wine-dark); }
+.btn-light { background: var(--stone); color: var(--wine-dark); border-color: var(--stone); }
+.btn-light:hover { background: var(--stone-deep); border-color: var(--stone-deep); }
+.btn-ghost { background: transparent; color: var(--white); border-color: var(--white); }
+.btn-ghost:hover { background: rgba(255,255,255,0.14); border-color: var(--white); }
+
+/* Aviso de demonstração */
+.demo-bar { background: #111; color: #D0D0D0; text-align: center; font-size: 13px; padding: 8px 16px; }
+.demo-bar strong { color: var(--white); }
+
+/* Cabeçalho */
+header { position: sticky; top: 0; z-index: 100; background: var(--stone); border-bottom: 1px solid var(--line); }
+.nav { max-width: 1100px; margin: 0 auto; padding: 0 20px; height: 72px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; flex-direction: column; line-height: 1.15; }
+.logo strong { font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-size: 21px; }
+.logo span { font-size: 13px; color: var(--muted); }
+.nav-links { display: flex; align-items: center; gap: 28px; font-size: 16px; }
+.nav-links a:not(.btn):hover { color: var(--wine); }
+.nav-links .btn { padding: 10px 20px; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 10px; }
+.hamburger span { width: 26px; height: 2.5px; background: var(--granite); display: block; }
+.mobile-menu { display: none; flex-direction: column; background: var(--stone); border-bottom: 1px solid var(--line); padding: 8px 20px 20px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-size: 17px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.mobile-menu .btn { text-align: center; border-bottom: none; margin-top: 14px; }
+
+/* Capa */
+.hero { background: linear-gradient(rgba(36,34,31,0.72), rgba(36,34,31,0.8)), url('capa2.jpg') center / cover; color: var(--white); padding: 120px 0 110px; }
+.hero .container { max-width: 1100px; }
+.hero h1 { font-size: clamp(34px, 5.5vw, 56px); max-width: 720px; margin: 0 0 22px; }
+.hero p { font-size: 19px; max-width: 540px; margin: 0 0 34px; color: #E6E2DB; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* História */
+.story { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: start; }
+.story-photo { height: 440px; overflow: hidden; }
+.story-text { padding-top: 24px; }
+.story-text p { color: var(--muted); margin-bottom: 16px; max-width: 520px; }
+
+/* Espaço: composição editorial assimétrica */
+.bg-stone { background: var(--stone-deep); }
+.intro { color: var(--muted); max-width: 560px; margin-bottom: 48px; }
+.espaco { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 28px; row-gap: 56px; align-items: start; }
+.espaco figure { margin: 0; }
+.espaco .photo { overflow: hidden; margin-bottom: 14px; }
+.espaco h3 { font-size: 22px; margin-bottom: 6px; }
+.espaco p { color: var(--muted); font-size: 16px; max-width: 420px; }
+.esp-lareira { grid-column: 1 / 8; }
+.esp-lareira .photo { height: 420px; }
+.esp-grelha { grid-column: 9 / 13; margin-top: 72px; }
+.esp-grelha .photo { height: 260px; }
+.esp-garrafeira { grid-column: 4 / 9; }
+.esp-garrafeira .photo { height: 240px; }
+.esp-garrafeira figcaption { margin-left: 0; }
+
+/* Ementa */
+.menu-band { background: var(--wine); color: var(--white); padding: 80px 0; }
+.menu-inner { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; }
+.menu-band h2 { max-width: 620px; margin-bottom: 14px; }
+.menu-band p { max-width: 520px; color: #F0DCDF; }
+
+/* Reservas e contactos */
+.dark { background: var(--granite); color: var(--white); }
+.dark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.dark .sub { color: #BDB8AF; font-size: 16px; margin-bottom: 24px; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 14px; font-weight: 600; color: #D8D4CC; margin-bottom: 6px; }
+.field input, .field select { width: 100%; padding: 12px 14px; border-radius: 2px; border: 1px solid #615C54; background: var(--granite-soft); color: var(--white); font-size: 16px; font-family: inherit; }
+.row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.form-note { font-size: 14px; color: #BDB8AF; margin-top: 12px; }
+.success { display: none; margin-top: 16px; padding: 14px; border: 1px solid #7FB04A; color: #E3F5C6; border-radius: 2px; font-size: 15px; }
+.success.show { display: block; }
+.noscript-note { margin-top: 16px; padding: 14px; border: 1px solid #D49A8F; color: #F0DCDF; border-radius: 2px; font-size: 15px; }
+.info h3 { font-size: 26px; margin-bottom: 20px; }
+.info dl { margin-bottom: 8px; }
+.info dt { font-weight: 700; margin-top: 18px; }
+.info dd { color: #D8D4CC; }
+.closed { color: #E0A59B; font-weight: 600; }
+.onde-estamos { margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.btn-wa { background: #1F7A3F; border-color: #1F7A3F; color: var(--white); }
+.btn-wa:hover { background: #175E30; border-color: #175E30; }
+.btn-maps { display: inline-block; margin-top: 10px; padding: 8px 16px; background: var(--wine); color: var(--white); font-size: 15px; font-weight: 700; border-radius: 2px; border: 1.5px solid #A0505E; }
+.btn-maps:hover { background: var(--wine-dark); }
+
+footer { background: #151311; color: #A8A298; text-align: center; padding: 28px 20px; font-size: 14px; }
+footer strong { color: var(--white); }
+
+@media (max-width: 820px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .story, .dark-grid, .menu-inner { grid-template-columns: 1fr; }
+    .story, .dark-grid { gap: 40px; }
+    .menu-inner { gap: 28px; }
+    .story-photo { height: 300px; }
+    .story-text { padding-top: 0; }
+    section { padding: 60px 0; }
+    .hero { padding: 76px 0; }
+    .espaco { display: block; }
+    .espaco figure { margin-bottom: 40px; }
+    .esp-lareira .photo, .esp-grelha .photo, .esp-garrafeira .photo { height: 240px; }
+    .esp-grelha { margin-top: 0; }
+}
+@media (max-width: 560px) {
+    .row { grid-template-columns: 1fr; }
+}
