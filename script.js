@@ -26,41 +26,36 @@
         dateInput.min = d.getFullYear() + '-' + mm + '-' + dd;
     }
 
-    // Formulário de demonstração: nada é enviado nem guardado.
+    // Redirecionar diretamente para o WhatsApp com os dados preenchidos
     var form = document.getElementById('bookingForm');
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        form.reset();
-        document.getElementById('msgSucesso').classList.add('show');
-    });
-    // Fallback anti-clickjacking (só útil se o alojamento não aplicar _headers)
+    if (form) {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            var dataRaw = document.getElementById('data').value;
+            var hora = document.getElementById('hora').value;
+            var pessoasRaw = document.getElementById('pessoas').value;
+
+            // Formatar a data de AAAA-MM-DD para DD/MM/AAAA
+            var partes = dataRaw.split('-');
+            var dataFormatada = partes.length === 3 ? partes[2] + '/' + partes[1] + '/' + partes[0] : dataRaw;
+
+            // Extrair apenas o número (ex: "2 pessoas" -> "2", "1 pessoa" -> "1")
+            var numeroPessoas = pessoasRaw.replace(' pessoas', '').replace(' pessoa', '').replace('Grupo (', '').replace(')', '');
+
+            var texto = 'Olá! Gostaria de fazer uma reserva para o dia ' + dataFormatada +
+                        ', às ' + hora + ', para ' + numeroPessoas + ' pessoas. Obrigado(a)!';
+
+            var numeroWhatsApp = '351900000000'; // <-- COLOCA AQUI O TEU NÚMERO REAL (com 351)
+            var url = 'https://wa.me' + numeroWhatsApp + '?text=' + encodeURIComponent(texto);
+
+            window.location.href = url;
+        });
+    }
+
+    // Fallback anti-clickjacking
     if (window.top !== window.self) {
-       document.documentElement.innerHTML = '';
-       window.top.location = window.self.location;
-}
+        document.documentElement.innerHTML = '';
+        window.top.location = window.self.location;
+    }
 })();
-    var form = document.getElementById('bookingForm');
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        var nome = document.getElementById('nome').value.trim();
-        var dataRaw = document.getElementById('data').value;
-        var hora = document.getElementById('hora').value;
-        var pessoas = document.getElementById('pessoas').value;
-        var telemovel = document.getElementById('telemovel').value.trim();
-
-        // Formatar a data de AAAA-MM-DD para DD/MM/AAAA
-        var partes = dataRaw.split('-');
-        var dataFormatada = partes.length === 3 ? partes[2] + '/' + partes[1] + '/' + partes[0] : dataRaw;
-
-        var texto = 'Olá! Gostaria de fazer uma reserva em nome de ' + nome +
-                    ' (tel: ' + telemovel + ') para o dia ' + dataFormatada +
-                    ', às ' + hora + ', para ' + pessoas + '. Obrigado(a)!';
-
-        var numeroWhatsApp = '351900000000'; // <-- COLOCA AQUI O TEU NÚMERO (com 351)
-        var url = 'https://wa.me/' + numeroWhatsApp + '?text=' + encodeURIComponent(texto);
-
-        document.getElementById('msgSucesso').classList.add('show');
-        window.open(url, '_blank', 'noopener,noreferrer');
-        form.reset();
-    });
