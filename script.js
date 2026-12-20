@@ -33,4 +33,9 @@
         form.reset();
         document.getElementById('msgSucesso').classList.add('show');
     });
+    // Fallback anti-clickjacking (só útil se o alojamento não aplicar _headers)
+    if (window.top !== window.self) {
+       document.documentElement.innerHTML = '';
+       window.top.location = window.self.location;
+}
 })();
