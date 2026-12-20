@@ -40,16 +40,18 @@
             var partes = dataRaw.split('-');
             var dataFormatada = partes.length === 3 ? partes[2] + '/' + partes[1] + '/' + partes[0] : dataRaw;
 
-            // Extrair apenas o número (ex: "2 pessoas" -> "2", "1 pessoa" -> "1")
+            // Extrair o número e ajustar singular/plural ("1 pessoa" vs "2 pessoas")
             var numeroPessoas = pessoasRaw.replace(' pessoas', '').replace(' pessoa', '').replace('Grupo (', '').replace(')', '');
+            var labelPessoas = numeroPessoas === '1' ? '1 pessoa' : numeroPessoas + ' pessoas';
 
             var texto = 'Olá! Gostaria de fazer uma reserva para o dia ' + dataFormatada +
-                        ', às ' + hora + ', para ' + numeroPessoas + ' pessoas. Obrigado(a)!';
+                        ', às ' + hora + ', para ' + labelPessoas + '. Obrigado(a)!';
 
             var numeroWhatsApp = '351900000000'; // <-- COLOCA AQUI O TEU NÚMERO REAL (com 351)
             var url = 'https://wa.me' + numeroWhatsApp + '?text=' + encodeURIComponent(texto);
 
             window.location.href = url;
+
         });
     }
 
