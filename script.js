@@ -39,3 +39,28 @@
        window.top.location = window.self.location;
 }
 })();
+    var form = document.getElementById('bookingForm');
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var nome = document.getElementById('nome').value.trim();
+        var dataRaw = document.getElementById('data').value;
+        var hora = document.getElementById('hora').value;
+        var pessoas = document.getElementById('pessoas').value;
+        var telemovel = document.getElementById('telemovel').value.trim();
+
+        // Formatar a data de AAAA-MM-DD para DD/MM/AAAA
+        var partes = dataRaw.split('-');
+        var dataFormatada = partes.length === 3 ? partes[2] + '/' + partes[1] + '/' + partes[0] : dataRaw;
+
+        var texto = 'Olá! Gostaria de fazer uma reserva em nome de ' + nome +
+                    ' (tel: ' + telemovel + ') para o dia ' + dataFormatada +
+                    ', às ' + hora + ', para ' + pessoas + '. Obrigado(a)!';
+
+        var numeroWhatsApp = '351900000000'; // <-- COLOCA AQUI O TEU NÚMERO (com 351)
+        var url = 'https://wa.me/' + numeroWhatsApp + '?text=' + encodeURIComponent(texto);
+
+        document.getElementById('msgSucesso').classList.add('show');
+        window.open(url, '_blank', 'noopener,noreferrer');
+        form.reset();
+    });
