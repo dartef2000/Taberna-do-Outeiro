@@ -48,7 +48,7 @@
                         ', às ' + hora + ', para ' + labelPessoas + '. Obrigado(a)!';
 
             var numeroWhatsApp = '351900000000'; // <-- COLOCA AQUI O TEU NÚMERO REAL (só dígitos)
-            var url = 'https://whatsapp.com' + numeroWhatsApp + '&text=' + encodeURIComponent(texto);
+            var url = 'https://wa.me/' + numeroWhatsApp + '?text=' + encodeURIComponent(texto);
 
             window.location.href = url;
 
