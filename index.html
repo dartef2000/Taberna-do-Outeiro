@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; media-src 'none'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>Taberna do Outeiro — Cozinha Tradicional Portuguesa</title>
+    <title>Taberna do Outeiro</title>
     <meta name="description" content="Restaurante de cozinha tradicional portuguesa desde 1978. Forno a lenha, grelha e garrafeira regional. Rua da Igreja Velha, nº 42.">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -19,7 +19,7 @@
         <div class="nav">
             <a href="#" class="logo" aria-label="Taberna do Outeiro, início">
                 <strong>Taberna do Outeiro</strong>
-                <span>Cozinha portuguesa, desde 1978</span>
+                <span>Cozinha portuguesa desde 1978</span>
             </a>
 
             <nav class="nav-links" aria-label="Principal">
@@ -49,8 +49,8 @@
     <main>
         <section class="hero">
             <div class="container">
-                <h1>Cozinha tradicional portuguesa, desde 1978</h1>
-                <p>Assados no forno a lenha, carnes na brasa e vinhos regionais, numa casa de granito no centro histórico.</p>
+                <h1>Cozinha tradicional portuguesa desde 1978</h1>
+                <p>Assados no forno de lenha, carnes na brasa e vinhos regionais, numa casa de granito no centro histórico da cidade.</p>
                 <div class="hero-actions">
                     <a href="#reservar" class="btn btn-light">Reservar mesa</a>
                     <a href="#ementa" class="btn btn-ghost">Ver ementa</a>
@@ -66,7 +66,7 @@
                 <div class="story-text">
                     <h2>Uma casa de granito, aberta desde 1978</h2>
                     <p>A Taberna do Outeiro nasceu numa antiga casa de pedra recuperada, com petiscos e pratos de tacho servidos em porções generosas.</p>
-                    <p>Hoje, na segunda geração da família, o pão continua a cozer em forno a lenha e os pratos continuam a fazer-se em tachos de barro, com produtores da região.</p>
+                    <p>Hoje, na segunda geração da família, o pão continua a cozer no forno a lenha e os pratos continuam a fazer-se em tachos de barro recorrendo a produtores regionais.</p>
                 </div>
             </div>
         </section>
@@ -74,7 +74,7 @@
         <section id="espaco" class="bg-sand">
             <div class="container">
                 <h2>O Espaço</h2>
-                <p class="intro">Três zonas para almoços de família, jantares a dois ou refeições de grupo.</p>
+                <p class="intro">Zona para almoços de família, jantares a dois ou refeições de grupo.</p>
 
                 <div class="spaces">
                     <figure>
@@ -87,15 +87,15 @@
                     <figure>
                         <div class="photo"><img src="grelha.jpg" alt="Grelha e forno a lenha" loading="lazy"></div>
                         <figcaption>
-                            <h3>Grelha e Forno a Lenha</h3>
-                            <p>Carnes grelhadas em brasa de carvão e assados de cozedura lenta.</p>
+                            <h3>Grelha e Forno de Lenha</h3>
+                            <p>Carnes grelhadas na brasa e assados de cozedura lenta.</p>
                         </figcaption>
                     </figure>
                     <figure>
                         <div class="photo"><img src="garrafeira.jpg" alt="Garrafeira" loading="lazy"></div>
                         <figcaption>
                             <h3>Garrafeira</h3>
-                            <p>Vinhos do Douro, Alentejo, Dão e Vinho Verde.</p>
+                            <p>Vinhos do Douro, Alentejo e Dão.</p>
                         </figcaption>
                     </figure>
                 </div>
@@ -117,7 +117,7 @@
             <div class="container dark-grid">
                 <div>
                     <h2>Reservar mesa</h2>
-                    <p class="sub">Indique os seus dados e entraremos em contacto para confirmar.</p>
+                    <p class="sub">Indique os seus dados e entraremos em contacto para confirmar a reserva.</p>
 
                     <!-- method="post" evita que, sem JavaScript, nome e telemóvel
                          fiquem visíveis no endereço (URL) da página. -->
@@ -132,18 +132,47 @@
                                 <input id="data" name="data" type="date" required>
                             </div>
                             <div class="field">
-                                <label for="pessoas">Pessoas</label>
-                                <select id="pessoas" name="pessoas">
-                                    <option>2 pessoas</option>
-                                    <option>4 pessoas</option>
-                                    <option>6 pessoas</option>
-                                    <option>Grupo (8 ou mais)</option>
+                                <label for="hora">Hora</label>
+                                <select id="hora" name="hora" required>
+                                    <option value="12:00">12:00</option>
+                                    <option value="12:15">12:15</option>
+                                    <option value="12:30">12:30</option>
+                                    <option value="12:45">12:45</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="13:15">13:15</option>
+                                    <option value="13:30">13:30</option>
+                                    <option value="13:45">13:45</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="19:15">19:15</option>
+                                    <option value="19:30">19:30</option>
+                                    <option value="19:45">19:45</option>
+                                    <option value="20:00" selected>20:00</option>
+                                    <option value="20:15">20:15</option>
+                                    <option value="20:30">20:30</option>
+                                    <option value="20:45">20:45</option>
+                                    <option value="21:00">21:00</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="field">
-                            <label for="telemovel">Telemóvel</label>
-                            <input id="telemovel" name="telemovel" type="tel" required maxlength="20" pattern="[0-9 +]{9,20}" inputmode="tel" autocomplete="tel" placeholder="" title="Apenas números, espaços e o sinal +">
+                        <div class="row">
+                            <div class="field">
+                                <label for="pessoas">Pessoas</label>
+                                <select id="pessoas" name="pessoas">
+                                    <option>1 pessoa</option>
+                                    <option>2 pessoas</option>
+                                    <option>3 pessoas</option>
+                                    <option>4 pessoas</option>
+                                    <option>5 pessoas</option>
+                                    <option>6 pessoas</option>
+                                    <option>7 pessoas</option>
+                                    <option>8 ou mais pessoas</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="telemovel">Telemóvel</label>
+                                <input id="telemovel" name="telemovel" type="tel" required maxlength="20" pattern="[0-9 +]{9,20}" inputmode="tel" autocomplete="tel" placeholder="" title="Apenas números, espaços e o sinal +">
+                            </div>
                         </div>
                         <button type="submit" class="btn">Reservar</button>
                     </form>
@@ -151,7 +180,7 @@
                         Aguarda confirmação!
                     </div>
                     <noscript>
-                        <p class="noscript-note">Para reservar, ligue para +351 253 000 000.</p>
+                        <p class="noscript-note">Para reservar, ligue para +351 253 000 000 ou para +351 910 000 000</p>
                     </noscript>
                 </div>
 
@@ -159,17 +188,20 @@
                     <h3 id="localizacao">Onde estamos</h3>
                     <dl>
                         <dt>Morada</dt>
-                        <dd>Rua da Igreja Velha, nº 42, Centro Histórico</dd>
-<a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn-maps">
-  Ver no Google Maps
-</a>
+                        <dd>
+                            Rua da Igreja Velha, nº 42, Centro Histórico
+                            <br>
+                            <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn-maps">
+                                Ver no Google Maps
+                            </a>
+                        </dd>
 
                         <dt>Telefone</dt>
-                        <dd><a href="tel:+351253000000">+351 253 000 000</a></dd>
+                        <dd><a href="tel:+351253000000">+351 253 000 000 ou +351 910 000 000</a></dd>
 
                         <dt>Horário</dt>
-                        <dd>Terça a sábado: 12h00–15h00 e 19h00–22h30</dd>
-                        <dd>Domingo: 12h00–16h00</dd>
+                        <dd>Terça a sábado: 12h00–15h00 e 19h00–22h00</dd>
+                        <dd>Domingo: 12h00–15h00</dd>
                         <dd class="closed">Encerrado à segunda-feira</dd>
                     </dl>
                     <a href="https://wa.me/351900000000?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20reserva%20para%20o%20dia%20%5Bdata%5D%2C%20%C3%A0s%20%5Bhora%5D%2C%20para%20%5Bn%C3%BAmero%5D%20pessoas.%20Obrigado(a)!" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Reservar por WhatsApp</a>
