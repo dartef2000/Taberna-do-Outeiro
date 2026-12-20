@@ -7,7 +7,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Taberna do Outeiro</title>
     <meta name="description" content="Restaurante de cozinha tradicional portuguesa desde 1978. Forno de lenha, comida na grelha e garrafeira regional. Rua da Igreja Velha, nº 42.">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -24,9 +24,9 @@
 
             <nav class="nav-links" aria-label="Principal">
                 <a href="#historia">História</a>
-                <a href="#espaco">O Espaço</a>
+                <a href="#espaco">A Casa</a>
                 <a href="#ementa">Ementa</a>
-                <a href="#localizacao">Localização</a>
+                <a href="#localizacao">Como chegar</a>
                 <a href="#reservar" class="btn">Reservar mesa</a>
             </nav>
 
@@ -39,9 +39,9 @@
 
         <div class="mobile-menu" id="mobileMenu">
             <a href="#historia">História</a>
-            <a href="#espaco">O Espaço</a>
+            <a href="#espaco">A Casa</a>
             <a href="#ementa">Ementa</a>
-            <a href="#localizacao">Localização</a>
+            <a href="#localizacao">Como chegar</a>
             <a href="#reservar" class="btn">Reservar mesa</a>
         </div>
     </header>
@@ -71,31 +71,31 @@
             </div>
         </section>
 
-        <section id="espaco" class="bg-sand">
+        <section id="espaco" class="bg-stone">
             <div class="container">
-                <h2>O Espaço</h2>
-                <p class="intro">Zona para almoços de família, jantares a dois ou refeições de grupo.</p>
+                <h2>Onde se senta, onde se cozinha e onde se guardam os vinhos</h2>
+                <p class="intro">Uma casa para almoços de família, jantares a dois ou refeições de grupo.</p>
 
-                <div class="spaces">
-                    <figure>
+                <div class="espaco">
+                    <figure class="esp-lareira">
                         <div class="photo"><img src="capa2.jpg" alt="Sala da lareira" loading="lazy"></div>
                         <figcaption>
-                            <h3>Sala da Lareira</h3>
+                            <h3>A sala da lareira, para a família inteira à mesa</h3>
                             <p>Paredes de granito, vigas de carvalho e mesas de madeira maciça.</p>
                         </figcaption>
                     </figure>
-                    <figure>
+                    <figure class="esp-grelha">
                         <div class="photo"><img src="grelha.jpg" alt="Grelha e forno a lenha" loading="lazy"></div>
                         <figcaption>
-                            <h3>Grelha e Forno de Lenha</h3>
+                            <h3>A grelha e o forno, sempre a lenha</h3>
                             <p>Carnes grelhadas na brasa e assados de cozedura lenta.</p>
                         </figcaption>
                     </figure>
-                    <figure>
+                    <figure class="esp-garrafeira">
                         <div class="photo"><img src="garrafeira.jpg" alt="Garrafeira" loading="lazy"></div>
                         <figcaption>
-                            <h3>Garrafeira</h3>
-                            <p>Vinhos do Douro, Alentejo e Dão.</p>
+                            <h3>A garrafeira, do Douro ao Alentejo e ao Dão</h3>
+                            <p>Vinhos de três regiões para acompanhar cada prato.</p>
                         </figcaption>
                     </figure>
                 </div>
@@ -106,9 +106,11 @@
              ou uma ligação para a ficha do restaurante no Google. -->
 
         <section id="ementa" class="menu-band">
-            <div class="container">
-                <h2>Ementa</h2>
-                <p>Petiscos, bacalhau, carnes, sobremesas e carta de vinhos.</p>
+            <div class="container menu-inner">
+                <div>
+                    <h2>O que sai da grelha, do forno e do tacho</h2>
+                    <p>Petiscos, bacalhau, carnes, sobremesas e carta de vinhos.</p>
+                </div>
                 <a href="ementa.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-light">Abrir ementa em PDF</a>
             </div>
         </section>
@@ -116,7 +118,7 @@
         <section id="reservar" class="dark">
             <div class="container dark-grid">
                 <div>
-                    <h2>Reservar mesa</h2>
+                    <h2>Reserve a sua mesa por WhatsApp</h2>
                     <p class="sub">Indique os seus dados e entraremos em contacto para confirmar a reserva.</p>
 
                     <!-- method="post" evita que, sem JavaScript, nome e telemóvel
@@ -167,8 +169,9 @@
                 </div>
 
                 <div class="info">
-                        <h3 id="localizacao">Mais informações</h3>
-                        <dt>Telefone Fixo</dt>
+                    <h3>Telefone e horário de funcionamento</h3>
+                    <dl>
+                        <dt>Telefone fixo</dt>
                         <dd><a href="tel:+351253000000">+351 253 000 000</a></dd>
                         <dt>Telemóvel</dt>
                         <dd><a href="tel:+351910000000">+351 910 000 000</a></dd>
@@ -176,21 +179,16 @@
                         <dd>Terça a sábado: 12h00–15h00 e 19h00–22h00</dd>
                         <dd>Domingo: 12h00–15h00</dd>
                         <dd class="closed">Encerrado à segunda-feira</dd>
-                    
                     </dl>
 
-                    <h3 class="onde-estamos">Onde estamos</h3>
-                    <dl>
+                    <h3 class="onde-estamos" id="localizacao">Como chegar à Taberna do Outeiro</h3>
                     <dl>
                         <dt>Morada</dt>
                         <dd>
                             Rua da Igreja Velha, nº 42, Centro Histórico
                             <br>
-                            <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn-maps">
-                                Ver no Google Maps
-                            </a>
+                            <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn-maps">Ver no Google Maps</a>
                         </dd>
-                        
                     </dl>
                 </div>
             </div>
