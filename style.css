@@ -202,3 +202,8 @@ footer strong { color: var(--white); }
     margin-top: 10px;
     font-size: 0.85rem;
 }
+
+/* Ajuste fino do destino "Como chegar" e suporte opcional para logo em imagem */
+#localizacao { scroll-margin-top: 100px; }
+.logo-img { display: flex; align-items: center; height: 50px; }
+.logo-img img { height: 100%; width: auto; object-fit: contain; }
