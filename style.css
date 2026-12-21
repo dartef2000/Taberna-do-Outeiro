@@ -207,3 +207,4 @@ footer strong { color: var(--white); }
 #localizacao { scroll-margin-top: 100px; }
 .logo-img { display: flex; align-items: center; height: 50px; }
 .logo-img img { height: 100%; width: auto; object-fit: contain; }
+.foto-entrada { height: 200px; overflow: hidden; border-radius: 3px; margin-bottom: 14px; }
