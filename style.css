@@ -64,21 +64,14 @@ header { position: sticky; top: 0; z-index: 100; background: var(--stone); borde
 .story-text { padding-top: 24px; }
 .story-text p { color: var(--muted); margin-bottom: 16px; max-width: 520px; }
 
-/* Espaço: composição editorial assimétrica */
+/* Espaço: grelha limpa de 3 colunas */
 .bg-stone { background: var(--stone-deep); }
-.intro { color: var(--muted); max-width: 560px; margin-bottom: 48px; }
-.espaco { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 28px; row-gap: 56px; align-items: start; }
+.intro { color: var(--muted); max-width: 560px; margin-bottom: 40px; }
+.espaco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; }
 .espaco figure { margin: 0; }
-.espaco .photo { overflow: hidden; margin-bottom: 14px; }
-.espaco h3 { font-size: 22px; margin-bottom: 6px; }
-.espaco p { color: var(--muted); font-size: 16px; max-width: 420px; }
-.esp-lareira { grid-column: 1 / 8; }
-.esp-lareira .photo { height: 420px; }
-.esp-grelha { grid-column: 9 / 13; margin-top: 72px; }
-.esp-grelha .photo { height: 260px; }
-.esp-garrafeira { grid-column: 4 / 9; }
-.esp-garrafeira .photo { height: 240px; }
-.esp-garrafeira figcaption { margin-left: 0; }
+.espaco .photo { height: 280px; overflow: hidden; margin-bottom: 16px; border-radius: 2px; }
+.espaco h3 { font-size: 21px; margin-bottom: 8px; }
+.espaco p { color: var(--muted); font-size: 16px; }
 
 /* Ementa */
 .menu-band { background: var(--wine); color: var(--white); padding: 80px 0; }
