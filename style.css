@@ -157,3 +157,11 @@ footer strong { color: var(--white); }
     margin-top: 10px;
     font-size: 0.85rem;
 }
+/* Espaço: grelha limpa de 3 colunas */
+.bg-stone { background: var(--stone-deep); }
+.intro { color: var(--muted); max-width: 560px; margin-bottom: 40px; }
+.espaco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; }
+.espaco figure { margin: 0; }
+.espaco .photo { height: 280px; overflow: hidden; margin-bottom: 16px; border-radius: 2px; }
+.espaco h3 { font-size: 21px; margin-bottom: 8px; }
+.espaco p { color: var(--muted); font-size: 16px; }
