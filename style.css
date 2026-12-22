@@ -213,10 +213,10 @@ footer strong { color: var(--white); }
 
 @media (max-width: 768px) {
   #a-casa {
-    scroll-margin-top: 55px;
+    scroll-margin-top: 15px;
   }
 
   #localizacao {
-    scroll-margin-top: 85px;
+    scroll-margin-top: 95px;
   }
 }
