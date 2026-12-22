@@ -212,16 +212,15 @@ footer strong { color: var(--white); }
 .foto-entrada { height: 200px; overflow: hidden; border-radius: 3px; margin-bottom: 14px; }
 
 @media (max-width: 768px) {
-  #a-casa {
-    scroll-margin-top: 110px;
+  #casa {
+    scroll-margin-top: 62px;
   }
 
   #localizacao {
-    scroll-margin-top: 115px;
+    scroll-margin-top: 72px;
   }
 
-  #reservas h2 + p + form + h2,
-  #reservas .contactos-titulo {
-    margin-top: 48px;
+  .btn-wa {
+    margin-bottom: 44px;
   }
 }
