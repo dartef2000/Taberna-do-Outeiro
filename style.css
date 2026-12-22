@@ -212,11 +212,11 @@ footer strong { color: var(--white); }
 .foto-entrada { height: 200px; overflow: hidden; border-radius: 3px; margin-bottom: 14px; }
 
 @media (max-width: 768px) {
-  #casa {
-    scroll-margin-top: 40px;
+  #a-casa {
+    scroll-margin-top: 55px;
   }
 
   #localizacao {
-    scroll-margin-top: 70px;
+    scroll-margin-top: 85px;
   }
 }
