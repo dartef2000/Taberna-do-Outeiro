@@ -24,7 +24,7 @@ section h2 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 20px; }
 /* Altura exata de paragem ao clicar no menu */
 section[id], h3[id] { scroll-margin-top: 40px; }
 #casa { scroll-margin-top: -15px; }
-#localizacao { scroll-margin-top: -5px; }
+#localizacao { scroll-margin-top: 0px; }
 #reservar { scroll-margin-top: 65px; }
 
 .btn { display: inline-block; background: var(--wine); color: var(--white); padding: 13px 26px; border-radius: 2px; font-weight: 700; font-size: 16px; border: 1.5px solid var(--wine); cursor: pointer; font-family: inherit; }
@@ -206,7 +206,7 @@ footer strong { color: var(--white); }
 }
 
 /* Ajuste fino do destino "Como chegar" e suporte opcional para logo em imagem */
-#localizacao { scroll-margin-top: -5px; }
+#localizacao { scroll-margin-top: 0px; }
 .logo-img { display: flex; align-items: center; height: 50px; }
 .logo-img img { height: 100%; width: auto; object-fit: contain; }
 .foto-entrada { height: 200px; overflow: hidden; border-radius: 3px; margin-bottom: 14px; }
